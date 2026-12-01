@@ -1,0 +1,31 @@
+{
+  "postgres": {
+    "block_size": "8192",
+    "effective_cache_size": "524288 8kB",
+    "fsync": "on",
+    "io_method": "worker",
+    "jit": "off",
+    "max_parallel_workers_per_gather": "0",
+    "random_page_cost": "4",
+    "server_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "shared_buffers": "16384 8kB",
+    "synchronous_commit": "on",
+    "work_mem": "65536 kB"
+  },
+  "sistema": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpus_visibles": 9,
+  "despliegue": "Tres instancias PostgreSQL Linux, mismo host, TCP local; sin Docker",
+  "semilla": 20260911,
+  "version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "tamanos": [
+    100000,
+    500000,
+    1000000
+  ],
+  "W1": 10000,
+  "W2": 10000,
+  "W4": 1000,
+  "W3": "10%",
+  "repeticiones": 5
+}

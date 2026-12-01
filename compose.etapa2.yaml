@@ -1,0 +1,34 @@
+name: bd2-etapa2
+x-nodo: &nodo
+  image: bd2-ttree:18.6-etapa2
+  environment:
+    POSTGRES_USER: proyecto
+    POSTGRES_PASSWORD: proyecto_local
+    POSTGRES_DB: proyecto
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U proyecto -d proyecto"]
+    interval: 2s
+    timeout: 4s
+    retries: 45
+  shm_size: 256mb
+services:
+  nodo-a:
+    <<: *nodo
+    build:
+      context: .
+      dockerfile: etapa2/Dockerfile
+    volumes:
+      - datos-a:/var/lib/postgresql
+      - ./ejecuciones:/opt/ttree/resultados
+  nodo-b:
+    <<: *nodo
+    volumes:
+      - datos-b:/var/lib/postgresql
+  nodo-c:
+    <<: *nodo
+    volumes:
+      - datos-c:/var/lib/postgresql
+volumes:
+  datos-a:
+  datos-b:
+  datos-c:

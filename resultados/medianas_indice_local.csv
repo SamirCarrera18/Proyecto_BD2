@@ -1,0 +1,13 @@
+estrategia,nodo,modo,consultas,ms,construir_tt_ms
+region,A,bt,1000,3.5208,66.7586
+region,A,tt,1000,1.4374,66.7586
+region,B,bt,1000,3.1852,65.4825
+region,B,tt,1000,1.3904,65.4825
+region,C,bt,1000,3.7546,69.7223
+region,C,tt,1000,1.4789,69.7223
+hash,A,bt,1000,3.4199,66.2275
+hash,A,tt,1000,1.45,66.2275
+hash,B,bt,1000,3.1243,63.0589
+hash,B,tt,1000,1.2036,63.0589
+hash,C,bt,1000,3.3211,64.1411
+hash,C,tt,1000,1.2893,64.1411

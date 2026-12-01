@@ -1,7 +1,28 @@
 # Proyecto BD2 — T-Tree en C para PostgreSQL 18.6
 
 
-El proyecto cubre la **Etapa I**: construcción de la estructura, búsqueda por igualdad, inserción, balanceo, búsqueda por rango, validación, integración con PostgreSQL, pruebas y comparación preliminar con B-tree.
+La **etapa I** implementa e integra el T-Tree. La **etapa II** compara tres caminos de acceso y dos estrategias de distribución de un millón de pedidos entre tres nodos PostgreSQL.
+
+## Empezar por la etapa II
+
+En Windows, abre Docker Desktop en modo contenedores Linux. Abre PowerShell dentro de la carpeta que contiene este README. Con Python 3 y el complemento Docker Compose v2 instalados, ejecuta la demo:
+
+```powershell
+py -3 etapa2/ejecutar.py --rapido
+```
+
+Para reproducir la evaluación completa con los tamaños de la rúbrica, ejecuta:
+
+```powershell
+py -3 etapa2/ejecutar.py
+```
+
+En Linux o macOS sustituye `py -3` por `python3`. La primera ejecución necesita internet para construir la imagen. El programa crea los servicios A, B y C, comprueba la extensión, ejecuta el benchmark, genera los fragmentos, mide las cargas, detiene C durante la prueba de caída y lo vuelve a levantar. Usa el proyecto Compose dedicado `bd2-etapa2`. Los tres servicios siguen disponibles para la defensa. Cada ejecución guarda sus CSV en una carpeta nueva dentro de `ejecuciones/`.
+
+- [Informe final en PDF](docs/Informe_Etapa_II.pdf) y [versión editable](docs/INFORME_ETAPA_II.md).
+- [Guía de ejecución, metodología y defensa](etapa2/README.md).
+- [Medianas de índices](resultados/medianas_indices.csv), [comparación distribuida](resultados/medianas_distribucion.csv) y [prueba de índices en cada nodo](resultados/medianas_indice_local.csv).
+- [Código, SQL y automatización](etapa2/). Los apartados siguientes corresponden a la implementación del parcial.
 
 ## Integrantes y responsabilidades
 

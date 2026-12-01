@@ -1,0 +1,5261 @@
+{
+  "D1/100000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 25618.33,
+    "Total Cost": 25620.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 25568.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 25.54,
+            "Total Cost": 25.55,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_datos",
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 0.29,
+                "Total Cost": 24.29,
+                "Plan Rows": 500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3158.39,
+    "Total Cost": 3183.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 2494.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3158.39,
+    "Total Cost": 3183.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 2494.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/100000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11664780.28,
+    "Total Cost": 11664782.78,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 11664720.45,
+        "Total Cost": 11664730.45,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 129442.67,
+            "Total Cost": 11386942.67,
+            "Plan Rows": 55555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9768.82,
+                "Total Cost": 10018.82,
+                "Plan Rows": 100000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1464.0,
+                    "Plan Rows": 100000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 506248.69,
+    "Total Cost": 506251.19,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 506198.86,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 506.17,
+            "Total Cost": 506.18,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 13.42,
+                "Total Cost": 504.92,
+                "Plan Rows": 500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 13.29,
+                    "Plan Rows": 500,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3158.39,
+    "Total Cost": 3183.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 2494.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3158.39,
+    "Total Cost": 3183.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 2494.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/100000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11664780.28,
+    "Total Cost": 11664782.78,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 11664720.45,
+        "Total Cost": 11664730.45,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 129442.67,
+            "Total Cost": 11386942.67,
+            "Plan Rows": 55555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9768.82,
+                "Total Cost": 10018.82,
+                "Plan Rows": 100000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1464.0,
+                    "Plan Rows": 100000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 83944.39,
+    "Total Cost": 83969.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 83280.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.31,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 506248.69,
+    "Total Cost": 506251.19,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 506198.86,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 506.17,
+            "Total Cost": 506.18,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 13.42,
+                "Total Cost": 504.92,
+                "Plan Rows": 500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 13.29,
+                    "Plan Rows": 500,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3695.89,
+    "Total Cost": 3720.89,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Left",
+        "Startup Cost": 2714.0,
+        "Total Cost": 3031.5,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(aciertos.k = datos.id)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1464.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 0.0,
+                "Total Cost": 1464.0,
+                "Plan Rows": 100000,
+                "Plan Width": 4,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 3695.89,
+    "Total Cost": 3720.89,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Left",
+        "Startup Cost": 2714.0,
+        "Total Cost": 3031.5,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(ausentes.k = datos.id)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1464.0,
+            "Total Cost": 1464.0,
+            "Plan Rows": 100000,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 0.0,
+                "Total Cost": 1464.0,
+                "Plan Rows": 100000,
+                "Plan Width": 4,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/100000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11664118.57,
+    "Total Cost": 11664121.07,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 11664058.74,
+        "Total Cost": 11664068.74,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 128780.96,
+            "Total Cost": 11386280.96,
+            "Plan Rows": 55555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119012.14,
+                "Total Cost": 121512.14,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.02,
+                    "Total Cost": 19354.29,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Memoize",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 0.02,
+                        "Total Cost": 10.02,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false,
+                        "Cache Key": "r.lo, r.hi",
+                        "Cache Mode": "binary",
+                        "Plans": [
+                          {
+                            "Node Type": "Function Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Function Name": "generate_series",
+                            "Alias": "b",
+                            "Startup Cost": 0.01,
+                            "Total Cost": 10.01,
+                            "Plan Rows": 1000,
+                            "Plan Width": 4,
+                            "Disabled": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9768.82,
+                "Total Cost": 10018.82,
+                "Plan Rows": 100000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1464.0,
+                    "Plan Rows": 100000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 99748.33,
+    "Total Cost": 99750.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 99698.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 99.67,
+            "Total Cost": 99.68,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_datos",
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 0.42,
+                "Total Cost": 93.42,
+                "Plan Rows": 2500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11450.39,
+    "Total Cost": 11475.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 10786.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11450.39,
+    "Total Cost": 11475.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 10786.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/500000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 57820707.49,
+    "Total Cost": 57820709.99,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 57820647.66,
+        "Total Cost": 57820657.66,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 174258.77,
+            "Total Cost": 56431758.77,
+            "Plan Rows": 277777778,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 54584.92,
+                "Total Cost": 55834.92,
+                "Plan Rows": 500000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 7256.0,
+                    "Plan Rows": 500000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 2457389.04,
+    "Total Cost": 2457391.54,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 2457339.21,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 2457.31,
+            "Total Cost": 2457.32,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 54.05,
+                "Total Cost": 2451.06,
+                "Plan Rows": 2500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 53.42,
+                    "Plan Rows": 2500,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11450.39,
+    "Total Cost": 11475.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 10786.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 11450.39,
+    "Total Cost": 11475.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 10786.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/500000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 57820707.49,
+    "Total Cost": 57820709.99,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 57820647.66,
+        "Total Cost": 57820657.66,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 174258.77,
+            "Total Cost": 56431758.77,
+            "Plan Rows": 277777778,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 54584.92,
+                "Total Cost": 55834.92,
+                "Plan Rows": 500000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 7256.0,
+                    "Plan Rows": 500000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85244.39,
+    "Total Cost": 85269.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84580.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 2457389.04,
+    "Total Cost": 2457391.54,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 2457339.21,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 2457.31,
+            "Total Cost": 2457.32,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 54.05,
+                "Total Cost": 2451.06,
+                "Plan Rows": 2500,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 53.42,
+                    "Plan Rows": 2500,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14575.39,
+    "Total Cost": 14600.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 13911.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 14575.39,
+    "Total Cost": 14600.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 13911.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 7256.0,
+            "Plan Rows": 500000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/500000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 57820707.49,
+    "Total Cost": 57820709.99,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 57820647.66,
+        "Total Cost": 57820657.66,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 174258.77,
+            "Total Cost": 56431758.77,
+            "Plan Rows": 277777778,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 54584.92,
+                "Total Cost": 55834.92,
+                "Plan Rows": 500000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 7256.0,
+                    "Plan Rows": 500000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 195000.83,
+    "Total Cost": 195003.33,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 194951.0,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 194.93,
+            "Total Cost": 194.94,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Index Only Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "idx_datos",
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 0.42,
+                "Total Cost": 182.43,
+                "Plan Rows": 5000,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 20501.39,
+    "Total Cost": 20526.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 19837.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 20501.39,
+    "Total Cost": 20526.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 19837.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D1/1000000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 115519101.3,
+    "Total Cost": 115519103.8,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 115519041.47,
+        "Total Cost": 115519051.47,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 233763.69,
+            "Total Cost": 112741263.69,
+            "Plan Rows": 555555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 114089.84,
+                "Total Cost": 116589.84,
+                "Plan Rows": 1000000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 14432.0,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 4837421.0,
+    "Total Cost": 4837423.5,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 4837371.17,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 4837.35,
+            "Total Cost": 4837.36,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 107.67,
+                "Total Cost": 4824.85,
+                "Plan Rows": 5000,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 106.42,
+                    "Plan Rows": 5000,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 20501.39,
+    "Total Cost": 20526.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 19837.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 20501.39,
+    "Total Cost": 20526.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 19837.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D2/1000000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 115519101.3,
+    "Total Cost": 115519103.8,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 115519041.47,
+        "Total Cost": 115519051.47,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 233763.69,
+            "Total Cost": 112741263.69,
+            "Plan Rows": 555555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 114089.84,
+                "Total Cost": 116589.84,
+                "Plan Rows": 1000000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 14432.0,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/T-Tree/W1": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "aciertos",
+            "Alias": "aciertos",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/T-Tree/W2": {
+    "Node Type": "Result",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 844.39,
+    "Total Cost": 994.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 844.39,
+        "Total Cost": 869.39,
+        "Plan Rows": 10000,
+        "Plan Width": 8,
+        "Disabled": false,
+        "Sort Key": [
+          "q"
+        ],
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "ausentes",
+            "Alias": "ausentes",
+            "Startup Cost": 0.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/T-Tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 12578.33,
+    "Total Cost": 12580.83,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 12528.5,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 12.5,
+            "Total Cost": 12.51,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "ttree_range",
+                "Alias": "ttree_range",
+                "Startup Cost": 0.0,
+                "Total Cost": 10.0,
+                "Plan Rows": 1000,
+                "Plan Width": 0,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/B-tree/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "aciertos",
+        "Alias": "aciertos",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = aciertos.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/B-tree/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 85269.39,
+    "Total Cost": 85294.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "ausentes",
+        "Alias": "ausentes",
+        "Startup Cost": 0.0,
+        "Total Cost": 84605.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "idx_datos",
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.42,
+            "Total Cost": 8.44,
+            "Plan Rows": 1,
+            "Plan Width": 4,
+            "Disabled": false,
+            "Index Cond": "(id = ausentes.k)"
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/B-tree/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 4837421.0,
+    "Total Cost": 4837423.5,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "rangos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "rangos",
+        "Alias": "rangos",
+        "Startup Cost": 0.0,
+        "Total Cost": 4837371.17,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Plans": [
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Plain",
+            "Partial Mode": "Simple",
+            "Parent Relationship": "SubPlan",
+            "Subplan Name": "SubPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 4837.35,
+            "Total Cost": 4837.36,
+            "Plan Rows": 1,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "datos",
+                "Alias": "datos",
+                "Startup Cost": 107.67,
+                "Total Cost": 4824.85,
+                "Plan Rows": 5000,
+                "Plan Width": 0,
+                "Disabled": false,
+                "Recheck Cond": "((id >= rangos.lo) AND (id <= rangos.hi))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "idx_datos",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 106.42,
+                    "Plan Rows": 5000,
+                    "Plan Width": 0,
+                    "Disabled": false,
+                    "Index Cond": "((id >= rangos.lo) AND (id <= rangos.hi))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/sin índice/W1": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 26751.39,
+    "Total Cost": 26776.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "aciertos.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 26087.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = aciertos.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "aciertos",
+                "Alias": "aciertos",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/sin índice/W2": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 26751.39,
+    "Total Cost": 26776.39,
+    "Plan Rows": 10000,
+    "Plan Width": 5,
+    "Disabled": false,
+    "Sort Key": [
+      "ausentes.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Hash Join",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Right",
+        "Startup Cost": 305.0,
+        "Total Cost": 26087.0,
+        "Plan Rows": 10000,
+        "Plan Width": 5,
+        "Disabled": false,
+        "Inner Unique": false,
+        "Hash Cond": "(datos.id = ausentes.k)",
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "datos",
+            "Alias": "datos",
+            "Startup Cost": 0.0,
+            "Total Cost": 14432.0,
+            "Plan Rows": 1000000,
+            "Plan Width": 4,
+            "Disabled": false
+          },
+          {
+            "Node Type": "Hash",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 180.0,
+            "Total Cost": 180.0,
+            "Plan Rows": 10000,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "ausentes",
+                "Alias": "ausentes",
+                "Startup Cost": 0.0,
+                "Total Cost": 180.0,
+                "Plan Rows": 10000,
+                "Plan Width": 8,
+                "Disabled": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "D3/1000000/sin índice/W4": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 115519101.3,
+    "Total Cost": 115519103.8,
+    "Plan Rows": 1000,
+    "Plan Width": 12,
+    "Disabled": false,
+    "Sort Key": [
+      "r.q"
+    ],
+    "Plans": [
+      {
+        "Node Type": "Aggregate",
+        "Strategy": "Hashed",
+        "Partial Mode": "Simple",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 115519041.47,
+        "Total Cost": 115519051.47,
+        "Plan Rows": 1000,
+        "Plan Width": 12,
+        "Disabled": false,
+        "Group Key": [
+          "r.q"
+        ],
+        "Planned Partitions": 0,
+        "Plans": [
+          {
+            "Node Type": "Merge Join",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Join Type": "Left",
+            "Startup Cost": 233763.69,
+            "Total Cost": 112741263.69,
+            "Plan Rows": 555555556,
+            "Plan Width": 8,
+            "Disabled": false,
+            "Inner Unique": false,
+            "Merge Cond": "(b.cubo = ((d.id / 64)))",
+            "Join Filter": "((d.id >= r.lo) AND (d.id <= r.hi))",
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 119673.85,
+                "Total Cost": 122173.85,
+                "Plan Rows": 1000000,
+                "Plan Width": 16,
+                "Disabled": false,
+                "Sort Key": [
+                  "b.cubo"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 20016.01,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 16,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "rangos",
+                        "Alias": "r",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 16.0,
+                        "Plan Rows": 1000,
+                        "Plan Width": 12,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "generate_series",
+                        "Alias": "b",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 10.01,
+                        "Plan Rows": 1000,
+                        "Plan Width": 4,
+                        "Disabled": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Inner",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 114089.84,
+                "Total Cost": 116589.84,
+                "Plan Rows": 1000000,
+                "Plan Width": 4,
+                "Disabled": false,
+                "Sort Key": [
+                  "((d.id / 64))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "datos",
+                    "Alias": "d",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 14432.0,
+                    "Plan Rows": 1000000,
+                    "Plan Width": 4,
+                    "Disabled": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

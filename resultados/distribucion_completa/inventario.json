@@ -1,0 +1,68 @@
+[
+  {
+    "estrategia": "region",
+    "nodo": "A",
+    "pedidos": 333334,
+    "suma_ids": 166667166667,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  },
+  {
+    "estrategia": "region",
+    "nodo": "B",
+    "pedidos": 333333,
+    "suma_ids": 166666500000,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  },
+  {
+    "estrategia": "region",
+    "nodo": "C",
+    "pedidos": 333333,
+    "suma_ids": 166666833333,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  },
+  {
+    "estrategia": "hash",
+    "nodo": "A",
+    "pedidos": 333331,
+    "suma_ids": 166670011110,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  },
+  {
+    "estrategia": "hash",
+    "nodo": "B",
+    "pedidos": 333338,
+    "suma_ids": 166666364693,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  },
+  {
+    "estrategia": "hash",
+    "nodo": "C",
+    "pedidos": 333331,
+    "suma_ids": 166664124197,
+    "replicas_md5": {
+      "region": "6e2e49efaab90bf4b61f8901352551ca",
+      "cliente": "4eb89c1a757f155bdfd96fc3bcad4eb3",
+      "producto": "ceee9165424b7281d9ea6d9795251a09"
+    }
+  }
+]
